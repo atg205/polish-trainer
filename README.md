@@ -31,7 +31,7 @@ Switch between them with the dropdown in the sidebar.
 You need Python 3 (or any static file server) and a modern browser with a microphone.
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/atg205/polish-trainer.git
 cd polish-trainer
 python3 -m http.server 8000
 ```
@@ -77,3 +77,7 @@ scripts/   dataset build scripts
 ## Credits
 
 Audio from [Mozilla Common Voice](https://commonvoice.mozilla.org/) (CC0) and, optionally, ClarinStudioPL.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The data keeps its own licence: Common Voice is CC0; ClarinStudioPL is under its own terms and is not distributed here.
