@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+
+# ClarinStudioPL: licence is "no redistribution" -> keep audio, transcripts and manifest local.
+# Regenerate with scripts/build_clarin_manifest.py (see README).
+data/clarin/
+
+# personal speaker blocklist
+data/excluded_speakers.txt
+
+# raw corpora live outside the repo
+datasets/

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wymowa · Polish Pronunciation Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="menu" aria-label="Toggle overview">☰</button>
+
+  <aside id="sidebar">
+    <div class="side-head">
+      <button id="daily-btn" class="daily-btn">★ Daily practice <span id="daily-badge"></span></button>
+      <h2>Overview</h2>
+      <div class="progress-row"><span id="total"></span></div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <select id="dataset" aria-label="Dataset"></select>
+      <p id="dataset-note" class="note"></p>
+      <select id="filter" aria-label="Filter sentences">
+        <option value="all">All sentences</option>
+        <option value="todo">Not done yet</option>
+        <option value="done">Done</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+    <div id="chapters"></div>
+    <div id="removed-note" class="removed-note" hidden><button id="restore" class="chip"></button></div>
+  </aside>
+
+  <main>
+    <div id="daily-top" class="daily-only daily-top">
+      <span id="daily-progress"></span>
+      <div class="bar"><div id="daily-fill"></div></div>
+      <button id="daily-exit" class="ghost">Exit</button>
+    </div>
+
+    <section id="daily-home" class="card daily-card" hidden>
+      <h1 class="daily-title">Daily practice</h1>
+      <p id="daily-streak" class="hint"></p>
+      <div class="catbar">
+        <span class="daily-label">Learn new sentences from</span>
+        <span id="daily-cat-label" class="catsum"></span>
+        <span class="catquick"><button type="button" id="cat-all" class="linkbtn">All</button> · <button type="button" id="cat-none" class="linkbtn">Clear</button></span>
+      </div>
+      <div id="daily-cat-list" class="catlist"></div>
+      <p id="daily-plan" class="daily-plan"></p>
+      <p id="daily-note" class="hint"></p>
+      <button class="linkbtn mictest-open">🎤 Test microphone</button>
+      <button id="daily-start" class="primary">▶ Start</button>
+      <button id="daily-more" class="ghost stopbtn" hidden></button>
+      <button id="daily-home-exit" class="ghost stopbtn">Back to the trainer</button>
+    </section>
+
+    <section id="daily-end" class="card daily-card" hidden>
+      <h1 class="daily-title">Done for today</h1>
+      <p id="daily-summary" class="daily-plan"></p>
+      <p id="daily-tomorrow" class="hint"></p>
+      <p id="daily-end-streak" class="hint"></p>
+      <button id="daily-more-end" class="primary" hidden></button>
+      <button id="daily-due-end" class="ghost stopbtn" hidden></button>
+      <button id="daily-end-exit" class="ghost stopbtn">Back to the trainer</button>
+    </section>
+
+    <div id="practice">
+    <article class="card">
+      <div class="meta"><span id="chapter-label"></span><span id="counter"></span></div>
+      <h1 id="text" lang="pl"></h1>
+      <p id="ipa"></p>
+      <p id="tip" class="tip"></p>
+      <div class="tagrow"><span class="taglabel">Problems</span><span id="tags"></span><input id="tag-new" placeholder="+ tag" maxlength="20" aria-label="Add a custom tag"></div>
+      <div class="rate">
+        <button id="done" class="chip">✓ Done</button>
+        <span class="sep"></span>
+        <button data-level="easy" class="chip lvl">Easy</button>
+        <button data-level="medium" class="chip lvl">Medium</button>
+        <button data-level="hard" class="chip lvl">Hard</button>
+        <button id="remove" class="chip rm" title="Remove this sentence (X)">✕ Remove</button>
+      </div>
+    </article>
+
+    <section class="card flow">
+      <div class="mode">
+        <span class="mode-g">Guided</span>
+        <label class="switch" title="Switch between guided and manual practice">
+          <input type="checkbox" id="manual-toggle" aria-label="Manual mode"><span class="slider"></span>
+        </label>
+        <span class="mode-m">Manual</span>
+      </div>
+      <ol class="steps guided">
+        <li class="step" data-s="listen"><b>1</b> Listen</li>
+        <li class="step" data-s="speak"><b>2</b> Speak</li>
+        <li class="step" data-s="compare"><b>3</b> Compare</li>
+      </ol>
+      <div id="cue" class="cue guided" hidden></div>
+      <button id="primary" class="primary guided">▶ Start</button>
+      <button id="stopflow" class="ghost stopbtn guided" title="Stop everything (an unsaved recording is discarded)" hidden>■ Stop</button>
+      <div class="manualbox manual-only">
+        <button id="m-listen" class="mbtn">▶ Listen</button>
+        <button id="m-rec" class="mbtn">● Record</button>
+        <button id="m-mine" class="mbtn">▶ My take</button>
+        <button id="m-compare" class="mbtn">⇄ Compare</button>
+      </div>
+      <div id="meter" class="meter" hidden><div id="meter-fill"></div></div>
+      <p id="status" class="hint"></p>
+      <p id="noaudio" class="hint" hidden>No native recording for this entry, so it skips straight to speaking.</p>
+      <div class="speed" aria-label="Native playback speed">
+        <span>Native speed</span>
+        <button class="chip spd" data-speed="0.6">0.6×</button>
+        <button class="chip spd" data-speed="0.8">0.8×</button>
+        <button class="chip spd on" data-speed="1">1×</button>
+      </div>
+      <label class="auto"><input type="checkbox" id="autostop"> Stop automatically when I finish speaking</label>
+      <label class="auto"><input type="checkbox" id="replay"> Replay the native clip before my recording</label>
+      <button class="linkbtn mictest-open">🎤 Test microphone</button>
+    </section>
+
+    <section id="rate-bar" class="card rate-bar">
+      <h3>How did it go?</h3>
+      <div class="rate-btns">
+        <button class="dr easy" data-r="easy">Easy <kbd>1</kbd></button>
+        <button class="dr medium" data-r="medium">Medium <kbd>2</kbd></button>
+        <button class="dr hard" data-r="hard">Hard <kbd>3</kbd></button>
+      </div>
+    </section>
+
+    <details id="takes" class="card">
+      <summary>Your previous takes <small id="take-count"></small></summary>
+      <div class="takes-bar"><button id="delall" class="del" hidden>Delete all</button></div>
+      <ul id="history"></ul>
+    </details>
+
+    <nav>
+      <button id="prev" class="ghost">← Previous</button>
+      <button id="next" class="ghost">Next →</button>
+    </nav>
+    <p class="keys keys-m"><kbd>Space</kbd> listen · <kbd>R</kbd> record · <kbd>P</kbd> my take · <kbd>C</kbd> compare · <kbd>Esc</kbd> stop · <kbd>←</kbd><kbd>→</kbd> sentences · <kbd>D</kbd> done · <kbd>X</kbd> remove · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> rate</p>
+    <p class="keys keys-g"><kbd>Space</kbd> next step · <kbd>Esc</kbd> stop · <kbd>←</kbd><kbd>→</kbd> sentences · <kbd>D</kbd> done · <kbd>X</kbd> remove · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> easy/medium/hard</p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden><span id="toast-msg"></span><button id="toast-undo">Undo</button></div>
+  <dialog id="mictest" class="card">
+    <h3>Microphone test</h3>
+    <p id="mt-dev" class="hint"></p>
+    <div class="meter mt-meter"><div id="mt-fill"></div></div>
+    <p id="mt-msg" class="hint"></p>
+    <div class="mt-btns">
+      <button id="mt-go" class="primary">● Record 3 s test</button>
+      <button id="mt-close" class="ghost">Close</button>
+    </div>
+  </dialog>
+  <audio id="native" preload="auto"></audio>
+  <script src="daily.js"></script>
+  <script src="app.js"></script>
+  <script src="mictest.js"></script>
+</body>
+</html>
