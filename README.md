@@ -2,6 +2,8 @@
 
 A small browser app for practising Polish pronunciation by shadowing native speakers. Listen to a real recording, say the sentence yourself, then play both back to hear the difference.
 
+**[▶ Try it live](https://atg205.github.io/polish-trainer/)** (or [run it locally](#quick-start))
+
 No backend, no build step, no account. Everything runs in the browser, and your progress and recordings stay on your device.
 
 ## Features

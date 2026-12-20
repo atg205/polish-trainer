@@ -74,7 +74,12 @@ async function loadDataset(id) {
 }
 
 async function init() {
+  // Clarin is not redistributable, so it is absent on a fresh clone / the hosted site: drop datasets whose manifest is missing
+  const present = await Promise.all(DATASETS.map(d => fetch(d.manifest, { method: 'HEAD' }).then(r => r.ok, () => false)));
+  DATASETS.splice(0, DATASETS.length, ...DATASETS.filter((_, i) => present[i] || i === 0));
+  if (!DATASETS.some(d => d.id === datasetId)) datasetId = DATASETS[0].id;
   for (const d of DATASETS) $('dataset').append(new Option(d.name, d.id));
+  $('dataset').hidden = DATASETS.length < 2;
   try { await loadDataset(datasetId); }
   catch { await loadDataset('cv'); }
   $('dataset').onchange = async ev => {
