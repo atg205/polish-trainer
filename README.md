@@ -8,12 +8,14 @@ No backend, no build step, no account. Everything runs in the browser, and your 
 
 ## Features
 
-- 🎧 **Listen → Speak → Compare:** shadow a native recording, then hear both takes back to back
-- 🔤 **Grouped by sound:** ł/ó, sz/cz/ż/rz, soft ś/ć/ź/ń, clusters and more, each with a tip
-- 📅 **Daily practice:** spaced repetition (simplified SM-2) that brings back hard sentences
-- 🐢 **Slow playback:** 0.6× and 0.8× native speed
-- 🎤 **Hands-free recording:** auto-stop, mic test and keyboard shortcuts
-- 💾 **Your takes are saved:** stored locally, so you can track progress and tag problem sentences
+### 🎧 Listen → Speak → Compare
+Hear a native speaker, record yourself, then play both back to back.
+
+### 🔤 Practise by sound
+Sentences are grouped by the Polish sounds they drill (ł, sz, ś…), each with a tip.
+
+### 📅 Daily practice
+Spaced repetition brings back the sentences you find hard.
 
 ## Which dataset?
 
