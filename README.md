@@ -4,8 +4,6 @@ A small browser app for practising Polish pronunciation by shadowing native spea
 
 No backend, no build step, no account. Everything runs in the browser, and your progress and recordings stay on your device.
 
-![Screenshot of the trainer showing a sentence, the Listen / Speak / Compare steps and the chapter sidebar](docs/trainer.png)
-
 ## Features
 
 ### 🎧 Listen → Speak → Compare
@@ -16,6 +14,8 @@ Sentences are grouped by the Polish sounds they drill (ł, sz, ś…), each with
 
 ### 📅 Daily practice
 Spaced repetition brings back the sentences you find hard.
+
+![Screenshot of the trainer showing a sentence, the Listen / Speak / Compare steps and the chapter sidebar](docs/trainer.png)
 
 ## Which dataset?
 
