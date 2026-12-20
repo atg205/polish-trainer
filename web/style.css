@@ -231,3 +231,35 @@ body.daily.stage-review .rate-bar { display: block; }
 .mt-btns { display: flex; gap: .6rem; margin-top: 1rem; }
 .mt-btns .primary { flex: 1; padding: .8rem; font-size: 1rem; }
 .catquick .linkbtn { display: inline; margin: 0; font-size: inherit; }
+
+.credit { margin: 0; padding: .8rem 1rem 1.2rem; font-size: .75rem; color: var(--muted); }
+.credit a { color: inherit; }
+
+/* start page */
+body.home #practice, body.home .daily-card { display: none; }
+body.home #home-back { display: none; }
+body.home .item.current { background: none; font-weight: inherit; }
+.home-page { text-align: center; }
+.home-title { font-size: 2.4rem; margin: 0; }
+.home-sub { color: var(--muted); margin: .2rem 0 1.6rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .9rem .6rem; }
+.stat b { display: block; font-size: 1.15rem; }
+.stat span { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.stat .bar { margin: .5rem .4rem 0; }
+#st-bar { height: 100%; width: 0; background: var(--easy); }
+.dots { display: flex; justify-content: center; gap: .35rem; margin: 1rem 0 1.6rem; }
+.dots i { width: .8rem; height: .8rem; border-radius: 50%; border: 1.5px solid var(--line); }
+.dots i.on { background: var(--accent); border-color: var(--accent); }
+.dots i.today { outline: 2px solid var(--muted); outline-offset: 2px; }
+.homebtn { display: block; width: 100%; margin-bottom: .8rem; padding: 1.1rem; border-radius: 14px; text-align: center;
+           border: 1px solid var(--line); background: var(--card); }
+.homebtn:hover { border-color: var(--accent); }
+.homebtn b { display: block; font-size: 1.2rem; }
+.homebtn span { display: block; margin-top: .2rem; font-size: .85rem; color: var(--muted); }
+.homebtn.main-choice { background: var(--accent); border-color: var(--accent); color: #fff; }
+.homebtn.main-choice span { color: #fff; opacity: .9; }
+.home-links { margin: 1.2rem 0 2rem; color: var(--muted); }
+.home-page .credit { padding: 0; }
+#home-back { margin-bottom: .6rem; }
+.home-links .linkbtn { display: inline; margin: 0; }

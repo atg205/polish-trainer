@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wymowa · Polish Pronunciation Trainer</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <button id="menu" aria-label="Toggle overview">☰</button>
 
   <aside id="sidebar">
     <div class="side-head">
+      <button id="home-back" class="linkbtn">← Home</button>
       <button id="daily-btn" class="daily-btn">★ Daily practice <span id="daily-badge"></span></button>
       <h2>Overview</h2>
       <div class="progress-row"><span id="total"></span></div>
@@ -28,9 +29,25 @@
     </div>
     <div id="chapters"></div>
     <div id="removed-note" class="removed-note" hidden><button id="restore" class="chip"></button></div>
+    <p class="credit">Audio: <a href="https://commonvoice.mozilla.org/" target="_blank" rel="noopener">Mozilla Common Voice</a> (CC0)<span class="credit-clarin" hidden> · ClarinStudioPL</span></p>
   </aside>
 
   <main>
+    <section id="home" class="home-page" hidden>
+      <h1 class="home-title">Wymowa</h1>
+      <p class="home-sub">Polish pronunciation trainer</p>
+      <div class="stats">
+        <div class="stat"><b id="st-streak"></b><span>streak</span></div>
+        <div class="stat"><b id="st-today"></b><span>today</span></div>
+        <div class="stat"><b id="st-total"></b><span>done overall</span>
+          <div class="bar"><div id="st-bar"></div></div></div>
+      </div>
+      <div id="st-dots" class="dots" aria-label="Last 14 days"></div>
+      <button id="home-daily" class="homebtn main-choice"><b>★ Daily practice</b><span id="home-daily-sub"></span></button>
+      <button id="home-browse" class="homebtn"><b>Browse all sentences</b><span id="home-browse-sub"></span></button>
+      <p class="home-links"><button id="home-cats" class="linkbtn">Choose categories</button> · <button class="linkbtn mictest-open">🎤 Test microphone</button></p>
+      <p class="credit">Audio: <a href="https://commonvoice.mozilla.org/" target="_blank" rel="noopener">Mozilla Common Voice</a> (CC0)<span class="credit-clarin" hidden> · ClarinStudioPL</span></p>
+    </section>
     <div id="daily-top" class="daily-only daily-top">
       <span id="daily-progress"></span>
       <div class="bar"><div id="daily-fill"></div></div>
@@ -153,8 +170,9 @@
     </div>
   </dialog>
   <audio id="native" preload="auto"></audio>
-  <script src="daily.js"></script>
-  <script src="app.js"></script>
-  <script src="mictest.js"></script>
+  <script src="daily.js?v=3"></script>
+  <script src="home.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="mictest.js?v=3"></script>
 </body>
 </html>

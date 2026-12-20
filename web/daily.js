@@ -66,7 +66,7 @@ function initTags() {
 
 /* ===================== daily practice ===================== */
 const NEW_PER_DAY = 5, NEW_STEP = 5, MAX_REVIEWS = 15, BACKLOG_STOP_NEW = 30;
-let daily = false, sess = null, prevManual = false, catalog = null;
+let daily = false, sess = null, prevManual = false, catalog = null, dailyFrom = 'browse';
 // selected categories ('all' = empty list); keys look like "cv:*" (whole set) or "cv:2 · Hushing sounds"
 let dailyCats = (() => {
   try { const v = JSON.parse(localStorage.getItem('pl-daily-cats') || 'null'); if (Array.isArray(v)) return v; } catch { /* fall through */ }
@@ -252,10 +252,14 @@ function showHome() {
   more.textContent = `＋ ${Math.min(NEW_STEP, p.pool.length)} more new sentences today`;
 }
 
-async function openDaily() {
+async function openDaily(from = 'browse', autostart = false) {
   cancelFlow();
   try { await ensureCatalog(); }
   catch { showToast('Could not load the sentences.'); return; }
+  dailyFrom = from;
+  document.body.classList.remove('home');
+  $('home').hidden = true;
+  $('daily-home-exit').textContent = $('daily-end-exit').textContent = from === 'home' ? 'Back to home' : 'Back to the trainer';
   prevManual = manual;
   if (manual) setManual(false);                    // the daily game always uses the guided flow
   daily = true;
@@ -264,6 +268,7 @@ async function openDaily() {
   document.body.classList.remove('open');
   fillCategories();
   showHome();
+  if (autostart && !$('daily-start').disabled) startSession();
 }
 
 function startSession() {
@@ -320,7 +325,11 @@ function finishSession() {
 
 // exit buttons go through history so Back and the buttons behave the same
 function leaveDaily() { if (history.state && history.state.daily) history.back(); else exitDaily(); }
-window.addEventListener('popstate', () => { if (daily) exitDaily(); });
+window.addEventListener('popstate', () => {
+  if (daily) exitDaily();
+  else if (history.state && history.state.browse) { if (document.body.classList.contains('home')) enterBrowse(false); }
+  else if (!document.body.classList.contains('home')) showStartPage();   // Back from browsing
+});
 
 async function exitDaily() {
   if (!daily) return;
@@ -334,6 +343,7 @@ async function exitDaily() {
   try { await loadDataset(datasetId); } catch { /* keep what we have */ }
   show(cur);
   updateDailyBadge();
+  if (dailyFrom === 'home') showStartPage();
 }
 
 function dailyKey(ev, k) {
@@ -343,7 +353,7 @@ function dailyKey(ev, k) {
 }
 
 function initDaily() {
-  $('daily-btn').onclick = openDaily;
+  $('daily-btn').onclick = () => openDaily(document.body.classList.contains('home') ? 'home' : 'browse');
   ['daily-exit', 'daily-home-exit', 'daily-end-exit'].forEach(id => { $(id).onclick = leaveDaily; });
   if (location.hash === '#daily') history.replaceState(null, '', location.pathname + location.search);
   $('daily-start').onclick = startSession;

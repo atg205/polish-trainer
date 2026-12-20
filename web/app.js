@@ -80,6 +80,7 @@ async function init() {
   if (!DATASETS.some(d => d.id === datasetId)) datasetId = DATASETS[0].id;
   for (const d of DATASETS) $('dataset').append(new Option(d.name, d.id));
   $('dataset').hidden = DATASETS.length < 2;
+  document.querySelectorAll('.credit-clarin').forEach(el => { el.hidden = !DATASETS.some(d => d.id === 'clarin'); });
   try { await loadDataset(datasetId); }
   catch { await loadDataset('cv'); }
   $('dataset').onchange = async ev => {
@@ -142,7 +143,9 @@ async function init() {
   }, true);
   initTags();
   initDaily();
+  initHome();
   show(cur);
+  if (location.hash === '#browse') enterBrowse(false); else showStartPage();
 }
 
 const st = id => progress[id] || {};
@@ -212,6 +215,7 @@ function step(dir) {
 
 function show(n) {
   cancelFlow();
+  if (document.body.classList.contains('home')) enterBrowse();   // picking a sentence leaves the start page
   cur = n;
   const e = entries[cur];
   if (!daily) localStorage.setItem('pl-last:' + datasetId, e.id);
@@ -517,6 +521,7 @@ function onKey(ev) {
   if (['SELECT', 'INPUT', 'AUDIO', 'SUMMARY', 'BUTTON'].includes(tag) && ev.key === ' ') return;
   if (tag === 'SELECT' || tag === 'INPUT') return;
   const k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
+  if (document.body.classList.contains('home')) return;
   if (daily) { dailyKey(ev, k); return; }
   if (manual && k.length === 1 && ' rcp'.includes(k)) {
     ev.preventDefault();
