@@ -312,10 +312,11 @@ function cancelFlow() {
   setStage('idle');
 }
 
-function startFlow() {
-  cancelFlow();
-  const id = flowId;
-  // ask for the mic while the native clip plays, so recording can begin the instant it ends
+function isMobile() {
+  return (navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
+function requestMic(id) {
   micWait = navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
     if (id !== flowId) { s.getTracks().forEach(t => t.stop()); return null; }
     micStream = s;
@@ -326,6 +327,15 @@ function startFlow() {
     cancelFlow();
     $('status').textContent = 'Microphone unavailable: ' + err.message;
   });
+}
+
+function startFlow() {
+  cancelFlow();
+  const id = flowId;
+  // Desktop: ask for the mic while the native clip plays, so recording can begin the instant it ends.
+  // Phones: an open mic switches the audio session to "record" mode and mutes/ducks playback, so the
+  // native clip would be silent. There the mic is only requested once the clip has finished.
+  if (!isMobile() || !nativeOk) requestMic(id);
   if (!nativeOk) { toSpeak(); return; }
   setStage('listen');
   const n = $('native');
@@ -341,6 +351,7 @@ async function toSpeak() {
   n.pause();
   setStage('ready');                           // yellow light
   const t0 = Date.now();
+  if (!micWait) requestMic(id);
   const stream = await micWait?.catch(() => null);
   if (id !== flowId || !stream) return;
   await new Promise(r => setTimeout(r, Math.max(0, 1000 - (Date.now() - t0))));   // yellow lasts one second
